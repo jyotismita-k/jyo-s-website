@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+import SiteFooter from "./components/SiteFooter";
+import SiteHeader from "./components/SiteHeader";
 
 export const metadata: Metadata = {
-  title: "Orbit",
-  description: "Your personal daily companion",
+  title: "Jyotismita Khataniar | AI Policy and Risk Consultant",
+  description:
+    "Professional website for Jyotismita Khataniar offering consulting in AI governance, public policy, strategic engagement, and geopolitical risk.",
 };
 
 export default function RootLayout({
@@ -15,7 +18,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <div className="overlay">{children}</div>
+        <SiteHeader />
+        {children}
+        <SiteFooter />
       </body>
     </html>
   );

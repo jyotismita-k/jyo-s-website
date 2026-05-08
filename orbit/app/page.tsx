@@ -1,91 +1,107 @@
-"use client";
-
-import { useState, useCallback } from "react";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import Header from "./components/Header";
-import TaskList from "./components/TaskList";
-import MoodSelector from "./components/MoodSelector";
-import SuggestionBox from "./components/SuggestionBox";
-import Timer from "./components/Timer";
-import type { MoodLevel, Task } from "./lib/types";
-
-const containerVariants = {
-  hidden: { opacity: 0, y: 8 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.3,
-      ease: "easeOut",
-      staggerChildren: 0.06,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.28, ease: "easeOut" },
-  },
-};
+import Link from "next/link";
+import { caseStudies, serviceAreas } from "./lib/siteData";
 
 export default function Home() {
-  const [mood, setMood] = useState<MoodLevel | null>(null);
-  const [tasks, setTasks] = useState<Task[]>([]);
-
-  const handleMoodChange = useCallback((m: MoodLevel | null) => {
-    setMood(m);
-  }, []);
-
-  const handleTasksChange = useCallback((t: Task[]) => {
-    setTasks(t);
-  }, []);
-
   return (
-    <main className="min-h-screen bg-[#fff3a6]">
-      <section className="relative w-full h-[34vh] min-h-[220px] max-h-[380px] overflow-hidden">
-        <motion.div
-          className="w-full h-full"
-          initial={{ scale: 1 }}
-          animate={{ scale: [1, 1.02, 1], y: [0, -2, 0] }}
-          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <Image
-            src="/backgrounds/pixel-town.png"
-            alt="Pixel town hero artwork"
-            fill
-            priority
-            className="object-cover object-center"
-          />
-        </motion.div>
+    <main>
+      <section className="hero">
+        <div className="container hero-grid">
+          <div>
+            <p className="eyebrow">Policy. Innovation. Strategic Clarity.</p>
+            <h1>
+              Jyotismita Khataniar
+              <span>Consultant for AI Governance, Public Policy, and Risk</span>
+            </h1>
+            <p className="lead">
+              I help organizations navigate the intersection of technology,
+              regulation, and geopolitical complexity with clear strategy,
+              practical governance, and execution-focused advisory support.
+            </p>
+            <div className="cta-row">
+              <Link className="btn btn-primary" href="/contact">
+                Book a consultation
+              </Link>
+              <a
+                className="btn btn-secondary"
+                href="https://www.linkedin.com/in/jyotismita-khataniar-71b1021a0"
+                target="_blank"
+                rel="noreferrer"
+              >
+                View LinkedIn
+              </a>
+            </div>
+          </div>
+          <aside className="hero-card">
+            <p className="card-title">How I can help</p>
+            <ul>
+              {serviceAreas.map((service) => (
+                <li key={service}>{service}</li>
+              ))}
+            </ul>
+          </aside>
+        </div>
       </section>
 
-      <section className="w-full bg-[#fff3a6]">
-        <motion.div
-          className="max-w-3xl mx-auto px-4 py-7 md:py-10 space-y-6"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          <motion.div variants={itemVariants}>
-            <Header />
-          </motion.div>
-          <motion.div variants={itemVariants}>
-            <MoodSelector onMoodChange={handleMoodChange} />
-          </motion.div>
-          <motion.div variants={itemVariants}>
-            <SuggestionBox mood={mood} tasks={tasks} />
-          </motion.div>
-          <motion.div variants={itemVariants}>
-            <Timer />
-          </motion.div>
-          <motion.div variants={itemVariants}>
-            <TaskList onTasksChange={handleTasksChange} />
-          </motion.div>
-        </motion.div>
+      <section className="section">
+        <div className="container">
+          <p className="section-kicker">Case Studies</p>
+          <h2>Sample project blocks aligned to consulting outcomes</h2>
+          <div className="experience-grid case-grid">
+            {caseStudies.map((item) => (
+              <article className="card case-card" key={item.title}>
+                <h3>{item.title}</h3>
+                <p>
+                  <strong>Context:</strong> {item.context}
+                </p>
+                <p>
+                  <strong>Impact:</strong> {item.impact}
+                </p>
+              </article>
+            ))}
+          </div>
+          <div className="section-cta">
+            <Link className="btn btn-secondary" href="/services">
+              Explore all services
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-accent">
+        <div className="container intro-card">
+          <p className="section-kicker">Working Model</p>
+          <h2>Flexible support for short-term projects and long-term advisory retainers</h2>
+          <p>
+            Engagements can include strategic diagnostics, policy and governance design, executive
+            briefings, stakeholder strategy, and implementation support. I work independently and with
+            client teams to move complex priorities into practical action.
+          </p>
+          <div className="cta-row">
+            <Link className="btn btn-primary" href="/about">
+              Learn more about me
+            </Link>
+            <Link className="btn btn-secondary" href="/contact">
+              Start your inquiry
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container contact-strip">
+          <div>
+            <p className="section-kicker">Let&apos;s work together</p>
+            <h2>Need strategic support on AI, policy, or risk?</h2>
+            <p>
+              Available for consulting, advisory retainers, and project-based
+              engagements across public policy, technology governance, and
+              geopolitical risk strategy.
+            </p>
+          </div>
+          <Link className="btn btn-primary" href="/contact">
+            Start a conversation
+          </Link>
+        </div>
       </section>
     </main>
   );
