@@ -35,7 +35,7 @@ export default function Home() {
             <p className="card-title">How I can help</p>
             <ul>
               {serviceAreas.map((service) => (
-                <li key={service}>{service}</li>
+                <li key={service.title}>{service.title}</li>
               ))}
             </ul>
           </aside>
